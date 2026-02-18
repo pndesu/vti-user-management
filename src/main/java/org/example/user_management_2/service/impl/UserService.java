@@ -198,4 +198,8 @@ public class UserService implements IUserService {
     return userRepository.findAll(spec);
   }
 
+  @Override
+  public List<User> findAllById(List<Integer> ids) {
+    return userRepository.findAllById(ids);
+  }
 }

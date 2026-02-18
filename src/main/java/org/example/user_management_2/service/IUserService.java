@@ -14,6 +14,7 @@ public interface IUserService{
   User getById(Integer id);
   List<User> getByFirstName(String firstName);
   List<User> getByLastName(String lastName);
+  List<User> findAllById(List<Integer> ids);
   List<User> getByName(String firstName, String lastName);
   User update(Integer id, UpdateUserRequest updateUserRequest);
   Boolean delete(Integer id);

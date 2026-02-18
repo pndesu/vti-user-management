@@ -81,4 +81,9 @@ public class DepartmentService implements IDepartmentService {
     }
     return departmentRepository.findAll(spec);
   }
+
+  @Override
+  public Department findById(Integer id) {
+    return departmentRepository.findById(id).orElseThrow(() -> new BusinessException("Department not found"));
+  }
 }

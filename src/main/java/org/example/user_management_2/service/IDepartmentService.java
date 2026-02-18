@@ -12,4 +12,5 @@ public interface IDepartmentService{
   Department update(Integer id, UpdateDepartmentRequest updateDepartmentRequest);
   Boolean delete(Integer id);
   List<Department> search(DepartmentFilter departmentFilter);
+  Department findById(Integer id);
 }
