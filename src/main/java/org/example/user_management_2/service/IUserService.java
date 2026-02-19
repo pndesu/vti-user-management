@@ -7,17 +7,20 @@ import org.example.user_management_2.dto.UpdateUserRequest;
 import org.example.user_management_2.dto.UserFilter;
 import org.example.user_management_2.dto.UserFilterV2;
 import org.example.user_management_2.entity.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IUserService{
-  List<User> get();
+  // List<User> get();
+  Page<User> getUsers(Pageable pageable);
   User create(CreateUserRequest user);
   User getById(Integer id);
-  List<User> getByFirstName(String firstName);
-  List<User> getByLastName(String lastName);
+  Page<User> getByFirstName(String firstName, Pageable pageable);
+  Page<User> getByLastName(String lastName, Pageable pageable);
   List<User> findAllById(List<Integer> ids);
-  List<User> getByName(String firstName, String lastName);
+  Page<User> getByName(String firstName, String lastName, Pageable pageable);
   User update(Integer id, UpdateUserRequest updateUserRequest);
   Boolean delete(Integer id);
-  List<User> search(UserFilter userFilter);
-  List<User> searchv2(UserFilterV2 userFilter);
+  Page<User> search(UserFilter userFilter, Pageable pageable);
+  Page<User> searchv2(UserFilterV2 userFilter, Pageable pageable);
 }

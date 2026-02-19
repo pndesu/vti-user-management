@@ -10,6 +10,8 @@ import org.example.user_management_2.repository.*;
 import org.example.user_management_2.service.IUserService;
 import org.example.user_management_2.specification.UserSpecification;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -25,10 +27,10 @@ public class UserService implements IUserService {
   private final UserRepository userRepository;
   private final DepartmentRepository departmentRepository;
 
-  @Override
-  public List<User> get() {
-    return userRepository.findAll();
-  }
+  // @Override
+  // public List<User> get() {
+  //   return userRepository.findAll();
+  // }
 
   @Override
   public User getById(Integer id) {
@@ -37,17 +39,17 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public List<User> getByFirstName(String firstName) {
-    return userRepository.findByFirstNameContainingIgnoreCase(firstName);
+  public Page<User> getByFirstName(String firstName, Pageable pageable) {
+    return userRepository.findByFirstNameContainingIgnoreCase(firstName, pageable);
   }
 
   @Override
-  public List<User> getByLastName(String lastName) {
-    return userRepository.findByLastNameContainingIgnoreCase(lastName);
+  public Page<User> getByLastName(String lastName, Pageable pageable) {
+    return userRepository.findByLastNameContainingIgnoreCase(lastName, pageable);
   }
 
   @Override
-  public List<User> getByName(String firstName, String lastName) {
+  public Page<User> getByName(String firstName, String lastName, Pageable pageable) {
     Specification<User> spec = Specification.where(null);
 
     if (firstName != null) {
@@ -58,7 +60,7 @@ public class UserService implements IUserService {
       spec = spec.and(UserSpecification.lastNameLike(lastName));
     }
 
-    return userRepository.findAll(spec);
+    return userRepository.findAll(spec, pageable);
     // if (firstName == null && lastName == null) {
     // return userRepository.findAll();
     // } else if (firstName != null && lastName == null) {
@@ -152,7 +154,7 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public List<User> search(UserFilter userFilter) {
+  public Page<User> search(UserFilter userFilter, Pageable pageable) {
     log.info("User filter received: {}", userFilter);
     Specification<User> spec = Specification.where(null);
 
@@ -176,11 +178,11 @@ public class UserService implements IUserService {
       spec = spec.and(UserSpecification.roleEquals(userFilter.getRole()));
     }
 
-    return userRepository.findAll(spec);
+    return userRepository.findAll(spec, pageable);
   }
 
   @Override
-  public List<User> searchv2(UserFilterV2 userFilter) {
+  public Page<User> searchv2(UserFilterV2 userFilter, Pageable pageable) {
     Specification<User> spec = Specification.where(null);
 
     if (userFilter.getDepartmentId() != null){
@@ -195,11 +197,16 @@ public class UserService implements IUserService {
       spec = spec.and(UserSpecification.nameLike(userFilter.getName()));
     }
 
-    return userRepository.findAll(spec);
+    return userRepository.findAll(spec, pageable);
   }
 
   @Override
   public List<User> findAllById(List<Integer> ids) {
     return userRepository.findAllById(ids);
+  }
+
+  @Override
+  public Page<User> getUsers(Pageable pageable) {
+    return userRepository.findAll(pageable);
   }
 }
