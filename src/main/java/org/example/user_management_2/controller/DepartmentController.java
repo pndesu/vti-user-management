@@ -52,16 +52,19 @@ public class DepartmentController {
     return ResponseEntity.ok(response);
   }
 
-  @PostMapping("/{id}/addMember")
-  public ResponseEntity<BaseResponse<Department>> addMember(@RequestBody Integer departmentId,
-      @RequestBody List<Integer> memberIds) {
-    List<User> members = userService.findAllById(memberIds);
-    Department department = departmentService.findById(departmentId);
-    for (User member : members) {
-      member.setDepartment(department);
+  @PostMapping("/{id}/changeMember")
+  public ResponseEntity<BaseResponse<Department>> changeMember(@RequestBody AssignUserRequest request) {
+    List<User> chosenMembers = userService.findAllById(request.getChosenIds());
+    List<User> notChosenMembers = userService.findAllById(request.getNotChosenIds());
+    Department department = departmentService.findById(request.getDepartmentId());
+    for (User chosenMember : chosenMembers) {
+      chosenMember.setDepartment(department);
+    }
+    for (User notChosenMember : notChosenMembers) {
+      notChosenMember.setDepartment(null);
     }
     BaseResponse<Department> response = new BaseResponse<Department>(department,
-        "add members to department successfully");
+        "adjust members successfully");
     return ResponseEntity.ok(response);
   }
 }
