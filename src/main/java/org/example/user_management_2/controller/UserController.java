@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import org.example.user_management_2.common.*;
@@ -58,7 +59,7 @@ public class UserController {
   }
 
   @PostMapping
-  public ResponseEntity<BaseResponse<User>> createUser(@RequestBody CreateUserRequest user) {
+  public ResponseEntity<BaseResponse<User>> createUser(@Valid @RequestBody CreateUserRequest user) {
     User createdUser = userService.create(user);
     BaseResponse<User> response = new BaseResponse<User>(createdUser, "Created user successfully");
     return ResponseEntity.ok(response);

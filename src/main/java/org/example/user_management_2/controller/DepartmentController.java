@@ -6,6 +6,10 @@ import org.example.user_management_2.dto.*;
 import org.example.user_management_2.entity.*;
 import org.example.user_management_2.service.*;
 import org.springframework.web.bind.annotation.*;
+
+import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+
 import org.example.user_management_2.common.BaseResponse;
 import org.example.user_management_2.repository.UserRepository;
 import org.springframework.data.domain.Page;
@@ -30,7 +34,7 @@ public class DepartmentController {
   }
 
   @PostMapping
-  public ResponseEntity<BaseResponse<Department>> create(@RequestBody CreateDepartmentRequest department) {
+  public ResponseEntity<BaseResponse<Department>> create(@Valid @RequestBody CreateDepartmentRequest department) {
     Department createdDepartment = departmentService.create(department);
     BaseResponse<Department> response = new BaseResponse<Department>(createdDepartment,
         "Created department successfully");
@@ -39,7 +43,7 @@ public class DepartmentController {
 
   @PutMapping("/{id}")
   public ResponseEntity<BaseResponse<Department>> update(@PathVariable Integer id,
-      @RequestBody UpdateDepartmentRequest updateDepartmentRequest) {
+      @Valid @RequestBody UpdateDepartmentRequest updateDepartmentRequest) {
     Department data = departmentService.update(id, updateDepartmentRequest);
     BaseResponse<Department> response = new BaseResponse<Department>(data, "updated department successfully");
     return ResponseEntity.ok(response);
@@ -52,7 +56,8 @@ public class DepartmentController {
     return ResponseEntity.ok(response);
   }
 
-  @PostMapping("/{id}/changeMember")
+  @PostMapping("/{id}/change-member")
+  @Transactional
   public ResponseEntity<BaseResponse<Department>> changeMember(@RequestBody AssignUserRequest request) {
     List<User> chosenMembers = userService.findAllById(request.getChosenIds());
     List<User> notChosenMembers = userService.findAllById(request.getNotChosenIds());
