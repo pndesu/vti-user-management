@@ -56,6 +56,9 @@ public class DepartmentController {
     return ResponseEntity.ok(response);
   }
 
+  // TODO không được phép để @Transaction ở controller, thường chỉ để ở service, một số TH đb có thể để ở repo
+  // TODO refactor lại nhé, controller thường chỉ dùng để điều phối request, có nghĩa là code ở controller rất ít,
+  //  hạn chế xử lý logic ở đây, logic nên đc quyết định bởi bussiness. em có thể inject service A vào service B được.
   @PostMapping("/{id}/change-member")
   @Transactional
   public ResponseEntity<BaseResponse<Department>> changeMember(@RequestBody AssignUserRequest request) {

@@ -26,6 +26,9 @@ public class GlobalExceptionHandler {
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new BaseResponse<>(null, errorMessage));
   }
 
+  // TODO không được làm như này e nhé. Khi đã vào exception này có nghĩa là nó không phải 1 trong 2 loại bên trên;
+  //  có nghĩa là 1 exception nào đó mà em chưa hề cover ở trong hệ thống; => vậy e trả ra message elà SimpleName + message không có ý nghĩa gì cả.
+  //  Thay vào đó, message nên là "System error. Please try later"
   @ExceptionHandler(Exception.class)
   public ResponseEntity<BaseResponse<Object>> handleException(Exception e) {
     return ResponseEntity.status(HttpStatus.BAD_REQUEST)
